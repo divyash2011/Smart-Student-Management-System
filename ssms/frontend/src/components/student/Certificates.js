@@ -6,6 +6,7 @@ import React, { useEffect, useState } from 'react';
 import { getMyCertificates, uploadCertificate, deleteCertificate } from '../../utils/api';
 
 const CATEGORIES = ['Academic','Internship','Workshop','Innovation','Other'];
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 const CATEGORY_ICONS = {
   Academic:    '🎓',
@@ -173,7 +174,7 @@ export default function Certificates() {
                     </div>
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                       <a
-                        href={`http://localhost:5000/${cert.file_path}`}
+                        href={`${API_BASE_URL}/${cert.file_path}`}
                         target="_blank" rel="noreferrer"
                         className="btn btn-outline btn-sm"
                       >
